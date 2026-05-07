@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>GetSkilled Ads Creator</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --green-dark: #0d2b1a;
+    --green-mid: #1a4a2e;
+    --green-bright: #2ecc71;
+    --green-light: #a8f0c6;
+    --gold: #f0c040;
+    --white: #f7f9f7;
+    --gray: #8a9e90;
+    --card-bg: #ffffff;
+    --border: #d6e8dc;
+    --text: #0d2b1a;
+    --text-muted: #5a7a65;
+    --radius: 14px;
+    --radius-sm: 8px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--white);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* HEADER */
+  header {
+    background: var(--green-dark);
+    padding: 18px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 20px;
+    color: var(--green-bright);
+    letter-spacing: -0.5px;
+  }
+  .logo span { color: var(--gold); }
+  .header-tag {
+    font-size: 11px;
+    background: var(--green-mid);
+    color: var(--green-light);
+    padding: 4px 10px;
+    border-radius: 100px;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+  }
+
+  /* LAYOUT */
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 32px 24px;
+  }
+  .page-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--green-dark);
+    margin-bottom: 6px;
+  }
+  .page-sub {
+    font-size: 14px;
+    color: var(--text-muted);
+    margin-bottom: 28px;
+  }
+
+  /* TABS */
+  .tabs {
+    display: flex;
+    gap: 4px;
+    border-bottom: 2px solid var(--border);
+    margin-bottom: 28px;
+  }
+  .tab-btn {
+    font-family: 'Syne', sans-serif;
+    font-weight: 600;
+    font-size: 13px;
+    padding: 10px 20px;
+    border: none;
+    background: none;
+    color: var(--text-muted);
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -2px;
+    transition: color 0.2s, border-color 0.2s;
+    border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+  }
+  .tab-btn:hover { color: var(--green-dark); }
+  .tab-btn.active {
+    color: var(--green-dark);
+    border-bottom-color: var(--green-bright);
+  }
+  .tab-pane { display: none; }
+  .tab-pane.active { display: block; }
+
+  /* FORM */
+  .form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .form-group.full { grid-column: 1 / -1; }
+  label {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  input, select, textarea {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 10px 14px;
+    background: #fff;
+    color: var(--text);
+    outline: none;
+    transition: border-color 0.2s;
+    width: 100%;
+  }
+  input:focus, select:focus, textarea:focus {
+    border-color: var(--green-bright);
+  }
+  textarea { resize: vertical; min-height: 80px; }
+
+  /* BUTTONS */
+  .btn-primary {
+    background: var(--green-dark);
+    color: var(--green-bright);
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    border: none;
+    border-radius: var(--radius-sm);
+    padding: 12px 28px;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .btn-primary:hover { background: var(--green-mid); }
+  .btn-primary:active { transform: scale(0.98); }
+  .btn-secondary {
+    background: #fff;
+    color: var(--green-dark);
+    font-family: 'Syne', sans-serif;
+    font-weight: 600;
+    font-size: 13px;
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 10px 20px;
+    cursor: pointer;
+    transition: background 0.2s, border-color 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .btn-secondary:hover { background: var(--white); border-color: var(--green-bright); }
+  .btn-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 4px; }
+
+  /* RESULTS PANEL */
+  .results-section {
+    margin-top: 28px;
+  }
+  .results-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 16px;
+    color: var(--green-dark);
+    margin-bottom: 16px;
+    padding-bottom: 10px;
+    border-bottom: 1.5px solid var(--border);
+  }
+
+  /* AD COPY CARDS */
+  .ad-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 16px;
+  }
+  .ad-card {
+    background: #fff;
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px;
+    position: relative;
+    transition: box-shadow 0.2s;
+  }
+  .ad-card:hover { box-shadow: 0 4px 16px rgba(0,0,0,0.08); }
+  .ad-card-label {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--green-bright);
+    background: var(--green-dark);
+    padding: 3px 8px;
+    border-radius: 100px;
+    display: inline-block;
+    margin-bottom: 10px;
+  }
+  .ad-headline {
+    font-family: 'Syne', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--green-dark);
+    margin-bottom: 8px;
+    line-height: 1.3;
+  }
+  .ad-body {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.6;
+    margin-bottom: 10px;
+  }
+  .ad-cta {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--green-bright);
+    background: var(--green-dark);
+    padding: 6px 14px;
+    border-radius: 100px;
+    display: inline-block;
+    margin-bottom: 12px;
+  }
+  .copy-btn {
+    font-size: 11px;
+    color: var(--text-muted);
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 5px 10px;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .copy-btn:hover { color: var(--green-dark); border-color: var(--green-bright); }
+
+  /* IMAGE AD PREVIEW */
+  .image-ads-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+  }
+  .image-ad-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .image-ad-label {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  canvas {
+    border-radius: var(--radius);
+    border: 1.5px solid var(--border);
+    width: 100%;
+    display: block;
+  }
+
+  /* LOADING */
+  .loading-state {
+    text-align: center;
+    padding: 40px;
+    color: var(--text-muted);
+    font-size: 14px;
+  }
+  .spinner {
+    width: 32px;
+    height: 32px;
+    border: 3px solid var(--border);
+    border-top-color: var(--green-bright);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+    margin: 0 auto 12px;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* PLATFORM CHIPS */
+  .platform-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .platform-chip {
+    font-size: 12px;
+    font-weight: 500;
+    padding: 6px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: 100px;
+    cursor: pointer;
+    background: #fff;
+    color: var(--text-muted);
+    transition: all 0.15s;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .platform-chip.selected {
+    background: var(--green-dark);
+    color: var(--green-bright);
+    border-color: var(--green-dark);
+  }
+
+  /* DIVIDER */
+  .divider { height: 1.5px; background: var(--border); margin: 24px 0; }
+
+  /* CHAR COUNTER */
+  .char-hint { font-size: 11px; color: var(--text-muted); text-align: right; margin-top: 2px; }
+
+  @media (max-width: 600px) {
+    .form-grid { grid-template-columns: 1fr; }
+    header { padding: 14px 16px; }
+    .container { padding: 20px 14px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">Get<span>Skilled</span> <span style="color:var(--green-light);font-size:14px;font-weight:400;font-family:'DM Sans',sans-serif;">Ads Creator</span></div>
+  <div class="header-tag">AI-Powered ✦ EdTech</div>
+</header>
+
+<div class="container">
+  <div class="page-title">Ad Creator & Generator</div>
+  <div class="page-sub">Generate ready-to-run ad copies and image ads for all your platforms — instantly.</div>
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('text-ads')">✏️ Text Ad Copies</button>
+    <button class="tab-btn" onclick="switchTab('image-ads')">🖼️ Image Ad Preview</button>
+    <button class="tab-btn" onclick="switchTab('whatsapp-ads')">💬 WhatsApp Ads</button>
+  </div>
+
+  <!-- TEXT ADS TAB -->
+  <div id="text-ads" class="tab-pane active">
+    <div class="form-grid">
+      <div class="form-group">
+        <label>Programme / Product Name</label>
+        <input id="ta-product" type="text" placeholder="e.g. AI for Educators Programme" />
+      </div>
+      <div class="form-group">
+        <label>Target Audience</label>
+        <input id="ta-audience" type="text" placeholder="e.g. B.COM students, educators, freshers" />
+      </div>
+      <div class="form-group">
+        <label>Key Benefit / Offer</label>
+        <input id="ta-benefit" type="text" placeholder="e.g. Certificate + placement support, free trial" />
+      </div>
+      <div class="form-group">
+        <label>Tone</label>
+        <select id="ta-tone">
+          <option>Urgent & action-driven</option>
+          <option>Inspirational & aspirational</option>
+          <option>Professional & credible</option>
+          <option>Friendly & conversational</option>
+          <option>FOMO-driven</option>
+        </select>
+      </div>
+      <div class="form-group full">
+        <label>Select Platforms</label>
+        <div class="platform-chips" id="platform-chips">
+          <span class="platform-chip selected" onclick="toggleChip(this)">Google Search</span>
+          <span class="platform-chip selected" onclick="toggleChip(this)">Facebook / Instagram</span>
+          <span class="platform-chip" onclick="toggleChip(this)">LinkedIn</span>
+          <span class="platform-chip" onclick="toggleChip(this)">YouTube Pre-roll</span>
+          <span class="platform-chip" onclick="toggleChip(this)">Twitter / X</span>
+        </div>
+      </div>
+      <div class="form-group full">
+        <label>Additional Context (optional)</label>
+        <textarea id="ta-context" placeholder="e.g. Launching next Monday, limited 50 seats, Bengaluru-based, price ₹4999..."></textarea>
+      </div>
+    </div>
+    <div class="btn-row">
+      <button class="btn-primary" onclick="generateTextAds()">⚡ Generate Ad Copies</button>
+      <button class="btn-secondary" onclick="clearTextAds()">✕ Clear</button>
+    </div>
+
+    <div id="ta-results" class="results-section" style="display:none">
+      <div class="results-title" id="ta-results-title">Generated Ad Copies</div>
+      <div id="ta-cards" class="ad-cards"></div>
+    </div>
+  </div>
+
+  <!-- IMAGE ADS TAB -->
+  <div id="image-ads" class="tab-pane">
+    <div class="form-grid">
+      <div class="form-group">
+        <label>Headline (max 8 words)</label>
+        <input id="ia-headline" type="text" placeholder="e.g. Learn AI. Lead Tomorrow." maxlength="60" oninput="updateCharCount('ia-headline','ia-hc',60)" />
+        <div class="char-hint" id="ia-hc">0 / 60</div>
+      </div>
+      <div class="form-group">
+        <label>Subheadline</label>
+        <input id="ia-sub" type="text" placeholder="e.g. India's #1 EdTech Internship Platform" />
+      </div>
+      <div class="form-group">
+        <label>CTA Button Text</label>
+        <input id="ia-cta" type="text" placeholder="e.g. Apply Now / Enroll Free / Learn More" />
+      </div>
+      <div class="form-group">
+        <label>Colour Theme</label>
+        <select id="ia-theme">
+          <option value="green">GetSkilled Green (default)</option>
+          <option value="dark">Dark & Bold</option>
+          <option value="gold">Gold & Premium</option>
+          <option value="blue">Trust Blue</option>
+        </select>
+      </div>
+      <div class="form-group full">
+        <label>Body text / offer line</label>
+        <input id="ia-body" type="text" placeholder="e.g. Certificate Included | Placement Support | Bengaluru &amp; Online" />
+      </div>
+    </div>
+    <div class="btn-row">
+      <button class="btn-primary" onclick="generateImageAds()">🎨 Generate Image Ads</button>
+    </div>
+
+    <div id="ia-results" class="results-section" style="display:none">
+      <div class="results-title">Image Ad Previews — Click "Download" to save each</div>
+      <div id="ia-grid" class="image-ads-grid"></div>
+    </div>
+  </div>
+
+  <!-- WHATSAPP ADS TAB -->
+  <div id="whatsapp-ads" class="tab-pane">
+    <div class="form-grid">
+      <div class="form-group">
+        <label>Campaign / Programme</label>
+        <input id="wa-prog" type="text" placeholder="e.g. AI for Educators Programme" />
+      </div>
+      <div class="form-group">
+        <label>Audience</label>
+        <select id="wa-aud">
+          <option>B.COM / BBA final year students</option>
+          <option>MBA students</option>
+          <option>College educators & teachers</option>
+          <option>Working professionals</option>
+          <option>College placement officers</option>
+          <option>Parents of students</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Offer / Hook</label>
+        <input id="wa-offer" type="text" placeholder="e.g. Free certificate, limited seats, early bird" />
+      </div>
+      <div class="form-group">
+        <label>CTA</label>
+        <input id="wa-cta" type="text" placeholder="e.g. Reply YES / Click link / Call now" />
+      </div>
+      <div class="form-group full">
+        <label>Message Style</label>
+        <div class="platform-chips" id="wa-style-chips">
+          <span class="platform-chip selected" onclick="toggleChipGroup(this,'wa-style-chips')">Broadcast (1-way)</span>
+          <span class="platform-chip" onclick="toggleChipGroup(this,'wa-style-chips')">Conversational (chatbot)</span>
+          <span class="platform-chip" onclick="toggleChipGroup(this,'wa-style-chips')">Follow-up / re-engage</span>
+        </div>
+      </div>
+    </div>
+    <div class="btn-row">
+      <button class="btn-primary" onclick="generateWAAds()">💬 Generate WhatsApp Messages</button>
+    </div>
+
+    <div id="wa-results" class="results-section" style="display:none">
+      <div class="results-title">WhatsApp Ad Messages</div>
+      <div id="wa-cards" class="ad-cards"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ── UTILS ──────────────────────────────────────────────────────────
+function v(id){ return (document.getElementById(id)||{}).value||''; }
+
+function toggleChip(el){
+  el.classList.toggle('selected');
+}
+function toggleChipGroup(el, groupId){
+  document.querySelectorAll('#'+groupId+' .platform-chip').forEach(c=>c.classList.remove('selected'));
+  el.classList.add('selected');
+}
+function getSelectedChips(containerId){
+  return [...document.querySelectorAll('#'+containerId+' .platform-chip.selected')].map(c=>c.textContent.trim());
+}
+function updateCharCount(inputId, counterId, max){
+  const len = document.getElementById(inputId).value.length;
+  document.getElementById(counterId).textContent = len+' / '+max;
+}
+function switchTab(id){
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  document.querySelectorAll('.tab-pane').forEach(p=>p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  event.target.classList.add('active');
+}
+function copyText(text, btn){
+  navigator.clipboard.writeText(text).then(()=>{
+    btn.textContent='✓ Copied!';
+    setTimeout(()=>btn.textContent='Copy', 1800);
+  });
+}
+function showLoading(containerId){
+  document.getElementById(containerId).innerHTML = `<div class="loading-state"><div class="spinner"></div>Generating your ads...</div>`;
+}
+
+// ── AD COPY CARD ───────────────────────────────────────────────────
+function makeAdCard(label, headline, body, cta, charNotes){
+  const fullText = `${headline}\n\n${body}\n\n${cta}`;
+  return `
+    <div class="ad-card">
+      <div class="ad-card-label">${label}</div>
+      <div class="ad-headline">${headline}</div>
+      <div class="ad-body">${body}</div>
+      <div class="ad-cta">${cta}</div>
+      ${charNotes ? `<div style="font-size:11px;color:var(--text-muted);margin-bottom:8px;">${charNotes}</div>` : ''}
+      <button class="copy-btn" onclick="copyText(\`${fullText.replace(/`/g,'\\`')}\`, this)">Copy</button>
+    </div>`;
+}
+
+// ── TEXT ADS ───────────────────────────────────────────────────────
+function generateTextAds(){
+  const product  = v('ta-product') || 'GetSkilled Programme';
+  const audience = v('ta-audience') || 'college students';
+  const benefit  = v('ta-benefit') || 'certificate + placement support';
+  const tone     = v('ta-tone');
+  const context  = v('ta-context');
+  const platforms = getSelectedChips('platform-chips');
+
+  if(!platforms.length){ alert('Please select at least one platform.'); return; }
+
+  const resultsDiv = document.getElementById('ta-results');
+  const cardsDiv   = document.getElementById('ta-cards');
+  resultsDiv.style.display = 'block';
+  document.getElementById('ta-results-title').textContent = 'Generated Ad Copies';
+  cardsDiv.innerHTML = `<div class="loading-state" style="grid-column:1/-1"><div class="spinner"></div>Crafting your ads...</div>`;
+
+  // Build ads locally based on inputs (no API needed - rule-based generation)
+  setTimeout(()=>{
+    const ads = buildTextAds(product, audience, benefit, tone, context, platforms);
+    cardsDiv.innerHTML = ads.map(a=> makeAdCard(a.platform, a.headline, a.body, a.cta, a.charNotes)).join('');
+  }, 900);
+}
+
+function buildTextAds(product, audience, benefit, tone, context, platforms){
+  const urgency = tone.includes('Urgent') || tone.includes('FOMO');
+  const inspire = tone.includes('Inspirational');
+  const prof    = tone.includes('Professional');
+
+  const ads = [];
+
+  if(platforms.includes('Google Search')){
+    ads.push({
+      platform:'Google Search — Ad 1',
+      headline: `${product} | Enroll Today`,
+      body: `Join ${audience} who are building real skills with GetSkilled. ${benefit}. Limited seats — don't miss out!`,
+      cta: '👉 Apply Now → getskilled.in',
+      charNotes:'Headline: ~30 chars | Description: ~90 chars ✓'
+    });
+    ads.push({
+      platform:'Google Search — Ad 2',
+      headline: `${product} | ${urgency?'Last Few Seats':'Enroll & Get Certified'}`,
+      body:`GetSkilled Bengaluru | ${benefit} | Trusted by 1000+ students across India. Start your journey today.`,
+      cta:'📋 Register Free → getskilled.in',
+      charNotes:'Headline: ~30 chars | Description: ~90 chars ✓'
+    });
+  }
+
+  if(platforms.includes('Facebook / Instagram')){
+    ads.push({
+      platform:'Facebook / Instagram — Feed',
+      headline: inspire ? `Your career transformation starts here 🚀` : `${product} — Made for ${audience}`,
+      body:`${urgency?'⚠️ Only a few seats left! ':''}${benefit}. Real skills. Real certificates. Real opportunities.\n\n📍 GetSkilled, Bengaluru | Online & Offline`,
+      cta:`🔗 Tap "Learn More" to apply`,
+      charNotes:'Primary text: ~125 chars | Headline: 40 chars ✓'
+    });
+    ads.push({
+      platform:'Instagram Stories / Reels CTA',
+      headline:`Swipe Up to Transform Your Career 🎓`,
+      body:`${product} is here for ${audience}.\n✅ ${benefit}\n✅ Industry mentors\n✅ Certification`,
+      cta:`👆 Swipe Up / Link in Bio`,
+      charNotes:'Keep bold & punchy — 3 sec hook ✓'
+    });
+  }
+
+  if(platforms.includes('LinkedIn')){
+    ads.push({
+      platform:'LinkedIn Sponsored',
+      headline:`${product} | GetSkilled EdTech`,
+      body:`Are you a ${audience} looking to stand out? GetSkilled's ${product} gives you ${benefit}. Join 1000+ learners who've already leveled up.\n\n📍 Bengaluru | Recognized Certificate`,
+      cta:`Apply on LinkedIn →`,
+      charNotes:'Headline: 70 chars | Intro text: 150 chars ✓'
+    });
+  }
+
+  if(platforms.includes('YouTube Pre-roll')){
+    ads.push({
+      platform:'YouTube Pre-roll (5-sec hook)',
+      headline:`Don't Skip — Your Career Won't Wait`,
+      body:`${audience} — GetSkilled's ${product} gives you ${benefit}. Skip if you're not serious about your future.`,
+      cta:`Click "Learn More" before this ad ends →`,
+      charNotes:'Hook in first 5 seconds is critical ✓'
+    });
+  }
+
+  if(platforms.includes('Twitter / X')){
+    ads.push({
+      platform:'Twitter / X',
+      headline:`${product} by GetSkilled 🎓`,
+      body:`${audience} — this is your sign to upskill.\n\n✅ ${benefit}\n✅ Certified by GetSkilled Bengaluru\n\n${urgency?'⏳ Limited seats — ':''}Register now 👇`,
+      cta:`🔗 getskilled.in`,
+      charNotes:'Under 280 chars ✓ | Use 1-2 hashtags'
+    });
+  }
+
+  return ads;
+}
+
+function clearTextAds(){
+  ['ta-product','ta-audience','ta-benefit','ta-context'].forEach(id=>{
+    const el = document.getElementById(id);
+    if(el) el.value='';
+  });
+  document.getElementById('ta-results').style.display='none';
+}
+
+// ── IMAGE AD GENERATOR ─────────────────────────────────────────────
+const THEMES = {
+  green:{
+    bg1:'#061a0d', bg2:'#0d2b1a', bg3:'#1a4a2e',
+    accent:'#2ecc71', accent2:'#00ff88',
+    text:'#f7f9f7', sub:'#a8f0c6', muted:'#5a9a70',
+    btn:'#2ecc71', btnText:'#061a0d',
+    badge:'rgba(46,204,113,0.15)', badgeBorder:'rgba(46,204,113,0.4)'
+  },
+  dark:{
+    bg1:'#050505', bg2:'#111111', bg3:'#1e1e1e',
+    accent:'#f0c040', accent2:'#ffe066',
+    text:'#ffffff', sub:'#e0e0e0', muted:'#888888',
+    btn:'#f0c040', btnText:'#111111',
+    badge:'rgba(240,192,64,0.12)', badgeBorder:'rgba(240,192,64,0.4)'
+  },
+  gold:{
+    bg1:'#2a1800', bg2:'#3d2400', bg3:'#5a3800',
+    accent:'#f0c040', accent2:'#ffe080',
+    text:'#fffbe6', sub:'#f5d98a', muted:'#c8a84b',
+    btn:'#f0c040', btnText:'#2a1800',
+    badge:'rgba(240,192,64,0.15)', badgeBorder:'rgba(240,192,64,0.45)'
+  },
+  blue:{
+    bg1:'#020d1a', bg2:'#0a2a4a', bg3:'#0d3a6e',
+    accent:'#4db8ff', accent2:'#80d4ff',
+    text:'#f0f8ff', sub:'#a0d4f5', muted:'#5090b8',
+    btn:'#4db8ff', btnText:'#020d1a',
+    badge:'rgba(77,184,255,0.12)', badgeBorder:'rgba(77,184,255,0.4)'
+  }
+};
+
+const SIZES = [
+  { label:'Square 1:1 (Meta Feed)', w:1080, h:1080 },
+  { label:'Portrait 4:5 (Instagram / WhatsApp)', w:1080, h:1350 },
+  { label:'Landscape 16:9 (Facebook Banner)', w:1200, h:675 }
+];
+
+function generateImageAds(){
+  const headline = v('ia-headline') || 'Learn. Grow. Succeed.';
+  const sub      = v('ia-sub')      || 'India\'s Leading EdTech Internship Platform';
+  const cta      = v('ia-cta')      || 'Apply Now';
+  const body     = v('ia-body')     || 'Certificate + Placement Support | Bengaluru & Online';
+  const themeKey = v('ia-theme').split(' ')[0].toLowerCase();
+  const theme    = THEMES[themeKey] || THEMES.green;
+
+  const resultsDiv = document.getElementById('ia-results');
+  const gridDiv    = document.getElementById('ia-grid');
+  resultsDiv.style.display = 'block';
+  gridDiv.innerHTML = `<div class="loading-state" style="grid-column:1/-1"><div class="spinner"></div>Rendering image ads...</div>`;
+
+  setTimeout(()=>{
+    gridDiv.innerHTML = '';
+    SIZES.forEach((size, i)=>{
+      const wrap = document.createElement('div');
+      wrap.className = 'image-ad-wrap';
+
+      const lbl = document.createElement('div');
+      lbl.className = 'image-ad-label';
+      lbl.textContent = size.label;
+      wrap.appendChild(lbl);
+
+      const canvas = document.createElement('canvas');
+      canvas.width  = size.w;
+      canvas.height = size.h;
+      canvas.style.aspectRatio = size.w+'/'+size.h;
+      wrap.appendChild(canvas);
+
+      drawAdCanvas(canvas, size, theme, headline, sub, body, cta);
+
+      const dlBtn = document.createElement('button');
+      dlBtn.className = 'btn-secondary';
+      dlBtn.style.width = '100%';
+      dlBtn.style.justifyContent = 'center';
+      dlBtn.innerHTML = '⬇️ Download PNG';
+      dlBtn.onclick = ()=>{
+        const link = document.createElement('a');
+        link.download = `getskilled-ad-${size.w}x${size.h}.png`;
+        link.href = canvas.toDataURL('image/png');
+        link.click();
+      };
+      wrap.appendChild(dlBtn);
+      gridDiv.appendChild(wrap);
+    });
+  }, 600);
+}
+
+function drawAdCanvas(canvas, size, theme, headline, sub, body, cta){
+  const ctx = canvas.getContext('2d');
+  const W = size.w, H = size.h;
+  const isPortrait = H > W;
+  const isLandscape = W > H;
+  const P = W * 0.075; // padding
+
+  // ── 1. GRADIENT BACKGROUND ───────────────────────────────────────
+  const bgGrad = ctx.createRadialGradient(W*0.5, H*0.3, 0, W*0.5, H*0.5, W*0.9);
+  bgGrad.addColorStop(0, theme.bg3);
+  bgGrad.addColorStop(0.55, theme.bg2);
+  bgGrad.addColorStop(1, theme.bg1);
+  ctx.fillStyle = bgGrad;
+  ctx.fillRect(0, 0, W, H);
+
+  // ── 2. SUBTLE GRID OVERLAY ───────────────────────────────────────
+  ctx.strokeStyle = theme.accent;
+  ctx.lineWidth = 0.5;
+  ctx.globalAlpha = 0.04;
+  const step = W * 0.1;
+  for(let x = 0; x < W; x += step){ ctx.beginPath(); ctx.moveTo(x,0); ctx.lineTo(x,H); ctx.stroke(); }
+  for(let y = 0; y < H; y += step){ ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(W,y); ctx.stroke(); }
+  ctx.globalAlpha = 1;
+
+  // ── 3. GLOW BLOBS ────────────────────────────────────────────────
+  function drawBlob(cx, cy, r, alpha){
+    const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, r);
+    g.addColorStop(0, theme.accent);
+    g.addColorStop(1, 'transparent');
+    ctx.globalAlpha = alpha;
+    ctx.fillStyle = g;
+    ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI*2); ctx.fill();
+    ctx.globalAlpha = 1;
+  }
+  drawBlob(W*0.88, H*0.12, W*0.42, 0.12);
+  drawBlob(W*0.08, H*0.88, W*0.3,  0.08);
+  drawBlob(W*0.5,  H*0.5,  W*0.6,  0.03);
+
+  // ── 4. TOP ACCENT BAR ────────────────────────────────────────────
+  const barGrad = ctx.createLinearGradient(P, 0, P + W*0.18, 0);
+  barGrad.addColorStop(0, theme.accent);
+  barGrad.addColorStop(1, 'transparent');
+  ctx.fillStyle = barGrad;
+  ctx.fillRect(P, H*0.055, W*0.18, 3);
+
+  // ── 5. LOGO PILL ─────────────────────────────────────────────────
+  const logoY = H * 0.09;
+  const logoSize = W * 0.038;
+  ctx.font = `800 ${logoSize}px 'Syne', sans-serif`;
+  const logoW = ctx.measureText('GetSkilled').width;
+  const pillPad = W*0.018;
+  const pillH = logoSize * 1.55;
+  const pillY = logoY - logoSize * 0.88;
+  ctx.fillStyle = theme.badge;
+  ctx.strokeStyle = theme.badgeBorder;
+  ctx.lineWidth = 1.5;
+  roundRectPath(ctx, P - pillPad*0.5, pillY, logoW + pillPad*3, pillH, pillH/2);
+  ctx.fill(); ctx.stroke();
+  ctx.fillStyle = theme.accent;
+  ctx.fillText('GetSkilled', P + pillPad, logoY);
+
+  // ── 6. HEADLINE ──────────────────────────────────────────────────
+  const hSize = isLandscape ? W*0.058 : W*0.068;
+  const hY = H * (isPortrait ? 0.22 : 0.23);
+  ctx.font = `800 ${hSize}px 'Syne', sans-serif`;
+  // Text shadow via blur
+  ctx.shadowColor = theme.accent;
+  ctx.shadowBlur = W * 0.025;
+  ctx.fillStyle = theme.text;
+  const hLines = wrapTextLines(ctx, headline, W - P*2, hSize*1.28);
+  hLines.forEach((line, i) => ctx.fillText(line.text, P, hY + i * line.lh));
+  const hBottom = hY + hLines.length * hSize * 1.28;
+  ctx.shadowBlur = 0;
+
+  // ── 7. ACCENT UNDERLINE below headline ───────────────────────────
+  const ulGrad = ctx.createLinearGradient(P, 0, P + W*0.25, 0);
+  ulGrad.addColorStop(0, theme.accent);
+  ulGrad.addColorStop(1, 'transparent');
+  ctx.fillStyle = ulGrad;
+  ctx.fillRect(P, hBottom + H*0.008, W*0.25, 3);
+
+  // ── 8. SUBHEADLINE ───────────────────────────────────────────────
+  const sSize = W * 0.033;
+  const sY = hBottom + H * 0.055;
+  ctx.font = `500 ${sSize}px 'DM Sans', sans-serif`;
+  ctx.fillStyle = theme.sub;
+  ctx.globalAlpha = 0.92;
+  const sLines = wrapTextLines(ctx, sub, W*0.78, sSize*1.45);
+  sLines.forEach((line, i) => ctx.fillText(line.text, P, sY + i * line.lh));
+  const sBottom = sY + sLines.length * sSize * 1.45;
+  ctx.globalAlpha = 1;
+
+  // ── 9. FEATURE BADGES ────────────────────────────────────────────
+  const features = body.split('|').map(s => s.trim()).filter(Boolean);
+  const badgeY = sBottom + H * 0.045;
+  const badgeH = H * 0.055;
+  const badgeR = badgeH / 2;
+  const badgeFontSize = W * 0.026;
+  ctx.font = `500 ${badgeFontSize}px 'DM Sans', sans-serif`;
+  let bx = P;
+  features.forEach(feat => {
+    const label = '✦ ' + feat;
+    const tw = ctx.measureText(label).width;
+    const bw = tw + W*0.035;
+    if(bx + bw > W - P){ return; }
+    ctx.fillStyle = theme.badge;
+    ctx.strokeStyle = theme.badgeBorder;
+    ctx.lineWidth = 1.2;
+    roundRectPath(ctx, bx, badgeY, bw, badgeH, badgeR);
+    ctx.fill(); ctx.stroke();
+    ctx.fillStyle = theme.sub;
+    ctx.fillText(label, bx + W*0.018, badgeY + badgeH*0.65);
+    bx += bw + W*0.015;
+  });
+
+  // ── 10. CTA BUTTON ───────────────────────────────────────────────
+  const btnFontSize = W * 0.034;
+  ctx.font = `700 ${btnFontSize}px 'Syne', sans-serif`;
+  const ctaTextW = ctx.measureText('  ' + cta + '  →').width;
+  const btnW = Math.max(ctaTextW + W*0.06, W*0.38);
+  const btnH = H * 0.075;
+  const btnX = P;
+  const btnY = isPortrait ? H * 0.74 : H * 0.72;
+  const btnR = btnH / 2;
+  // Button glow
+  ctx.shadowColor = theme.accent;
+  ctx.shadowBlur = W * 0.02;
+  // Gradient button
+  const btnGrad = ctx.createLinearGradient(btnX, btnY, btnX + btnW, btnY + btnH);
+  btnGrad.addColorStop(0, theme.accent2);
+  btnGrad.addColorStop(1, theme.accent);
+  ctx.fillStyle = btnGrad;
+  roundRectPath(ctx, btnX, btnY, btnW, btnH, btnR);
+  ctx.fill();
+  ctx.shadowBlur = 0;
+  // Button text
+  ctx.fillStyle = theme.btnText;
+  ctx.textAlign = 'center';
+  ctx.fillText(cta + '  →', btnX + btnW/2, btnY + btnH*0.64);
+  ctx.textAlign = 'left';
+
+  // ── 11. BRANDED BOTTOM BAR ───────────────────────────────────────
+  const barH = H * 0.09;
+  const barTop = H - barH;
+  // Bar background
+  ctx.fillStyle = 'rgba(0,0,0,0.35)';
+  ctx.fillRect(0, barTop, W, barH);
+  // Thin top border on bar
+  ctx.fillStyle = theme.accent;
+  ctx.globalAlpha = 0.4;
+  ctx.fillRect(0, barTop, W, 1.5);
+  ctx.globalAlpha = 1;
+  // Website text
+  const footSize = W * 0.025;
+  ctx.font = `400 ${footSize}px 'DM Sans', sans-serif`;
+  ctx.fillStyle = theme.sub;
+  ctx.globalAlpha = 0.85;
+  ctx.fillText('🌐  getskilled.in', P, barTop + barH * 0.62);
+  // Tagline right-aligned
+  ctx.textAlign = 'right';
+  ctx.fillStyle = theme.muted;
+  ctx.fillText('India\'s EdTech Platform', W - P, barTop + barH * 0.62);
+  ctx.textAlign = 'left';
+  ctx.globalAlpha = 1;
+
+  // ── 12. CORNER ACCENT DOTS ───────────────────────────────────────
+  [[P*0.3, P*0.3],[W-P*0.3, P*0.3],[P*0.3, H-barH-P*0.3],[W-P*0.3, H-barH-P*0.3]]
+    .forEach(([cx,cy],i) => {
+      ctx.fillStyle = theme.accent;
+      ctx.globalAlpha = 0.25 - i*0.03;
+      ctx.beginPath(); ctx.arc(cx, cy, W*0.004, 0, Math.PI*2); ctx.fill();
+      ctx.globalAlpha = 1;
+    });
+}
+
+function wrapTextLines(ctx, text, maxWidth, lineHeight){
+  const words = text.split(' ');
+  const lines = [];
+  let line = '';
+  for(let n = 0; n < words.length; n++){
+    const test = line + (line ? ' ' : '') + words[n];
+    if(ctx.measureText(test).width > maxWidth && line){
+      lines.push({ text: line, lh: lineHeight });
+      line = words[n];
+    } else { line = test; }
+  }
+  if(line) lines.push({ text: line, lh: lineHeight });
+  return lines;
+}
+
+function wrapText(ctx, text, x, y, maxWidth, lineHeight){
+  wrapTextLines(ctx, text, maxWidth, lineHeight).forEach((l,i) => ctx.fillText(l.text, x, y + i*lineHeight));
+}
+
+function roundRectPath(ctx, x, y, w, h, r){
+  const rad = Math.min(r, w/2, h/2);
+  ctx.beginPath();
+  ctx.moveTo(x + rad, y);
+  ctx.lineTo(x + w - rad, y);
+  ctx.quadraticCurveTo(x+w, y, x+w, y+rad);
+  ctx.lineTo(x+w, y+h-rad);
+  ctx.quadraticCurveTo(x+w, y+h, x+w-rad, y+h);
+  ctx.lineTo(x+rad, y+h);
+  ctx.quadraticCurveTo(x, y+h, x, y+h-rad);
+  ctx.lineTo(x, y+rad);
+  ctx.quadraticCurveTo(x, y, x+rad, y);
+  ctx.closePath();
+}
+
+function roundRect(ctx, x, y, w, h, r){
+  roundRectPath(ctx, x, y, w, h, r); ctx.fill();
+}
+
+// ── WHATSAPP ADS ───────────────────────────────────────────────────
+function generateWAAds(){
+  const prog  = v('wa-prog')  || 'GetSkilled Programme';
+  const aud   = v('wa-aud');
+  const offer = v('wa-offer') || 'free certificate';
+  const cta   = v('wa-cta')   || 'Reply YES';
+  const style = getSelectedChips('wa-style-chips')[0] || 'Broadcast';
+
+  const resultsDiv = document.getElementById('wa-results');
+  const cardsDiv   = document.getElementById('wa-cards');
+  resultsDiv.style.display = 'block';
+  cardsDiv.innerHTML = `<div class="loading-state" style="grid-column:1/-1"><div class="spinner"></div>Writing your messages...</div>`;
+
+  setTimeout(()=>{
+    const msgs = buildWAMessages(prog, aud, offer, cta, style);
+    cardsDiv.innerHTML = msgs.map(m=> makeAdCard(m.label, m.headline, m.body, m.cta, '')).join('');
+  }, 800);
+}
+
+function buildWAMessages(prog, aud, offer, cta, style){
+  const msgs = [];
+
+  if(style.includes('Broadcast')){
+    msgs.push({
+      label:'WhatsApp Broadcast — Version A',
+      headline:`🎓 Exciting Opportunity for ${aud}!`,
+      body:`Hi there! 👋\n\nGetSkilled is offering *${prog}* — and it's designed specifically for you.\n\n✅ ${offer}\n✅ Learn from industry experts\n✅ Bengaluru-based | Online available\n\n🗓️ New batch starting soon — seats are limited!\n\nDon't miss this chance to future-proof your career. 🚀`,
+      cta:`👉 ${cta} to know more\n\n📲 getskilled.in`
+    });
+    msgs.push({
+      label:'WhatsApp Broadcast — Version B (Short)',
+      headline:`📢 ${prog} — Now Open!`,
+      body:`Hey! 👋 Are you a ${aud} looking to gain a career edge?\n\nGetSkilled's *${prog}* is live!\n\n🔹 ${offer}\n🔹 Certificate included\n🔹 Batch filling fast ⚡`,
+      cta:`${cta} or visit getskilled.in\n\n_Tap to apply_ 👆`
+    });
+  }
+
+  if(style.includes('Conversational') || style.includes('chatbot')){
+    msgs.push({
+      label:'WhatsApp Bot — Opening Message',
+      headline:`👋 Hi! Welcome to GetSkilled`,
+      body:`Thanks for reaching out!\n\nI'm here to help you learn about our *${prog}*.\n\nAre you a:\n1️⃣ Student\n2️⃣ Working Professional\n3️⃣ Educator / Trainer\n\n_Reply with a number to continue_ 👇`,
+      cta:`Powered by GetSkilled | getskilled.in`
+    });
+    msgs.push({
+      label:'WhatsApp Bot — Qualification Message',
+      headline:`Great choice! 🎯`,
+      body:`Our *${prog}* is perfect for ${aud}.\n\nHere's what you get:\n✅ ${offer}\n✅ Expert mentors\n✅ Recognized certificate\n\nWould you like to:\n1️⃣ Know the fee & schedule\n2️⃣ Talk to a counsellor\n3️⃣ Register directly`,
+      cta:`_Reply 1, 2, or 3_ 👇`
+    });
+  }
+
+  if(style.includes('Follow-up') || style.includes('re-engage')){
+    msgs.push({
+      label:'Follow-up — Day 1',
+      headline:`👋 Hey, just checking in!`,
+      body:`You showed interest in our *${prog}* recently — and we'd hate for you to miss out!\n\n${offer} is still available, but seats are filling up fast. ⚡\n\nHave any questions? We're here to help! 😊`,
+      cta:`${cta} and we'll get back to you within minutes.`
+    });
+    msgs.push({
+      label:'Re-engagement — Day 3',
+      headline:`⏳ Last reminder — ${prog}`,
+      body:`Hi! 👋 We noticed you haven't enrolled yet.\n\nThis is your final reminder — our *${prog}* batch is almost full!\n\n🎁 Special: ${offer}\n\nDon't let this opportunity pass you by. 🙏`,
+      cta:`${cta} NOW → getskilled.in\n\n_Offer valid for 24 hours only_`
+    });
+  }
+
+  return msgs;
+}
+</script>
+</body>
+</html>
